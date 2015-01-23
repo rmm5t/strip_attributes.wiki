@@ -4,7 +4,7 @@ Using ActiveRecord if you create a query, and then do `first_or_create` you can 
 
 For example with the model:-
 
-````
+````ruby
 class Contact < ActiveRecord::Base
    validates_uniqueness_of :name
    strip_attributes only: [:name], collapse_spaces: true
@@ -12,7 +12,7 @@ end
 ````
 
 The following code will create a duplicate contact
-````
+````ruby
 name = '   My    Name   '
 contact1 = Contact.where(name: name).first_or_create # contact1.name == 'My Name'
 contact2 = Contact.where(name: name).first_or_create # contact2 <> contact1,  contact2.valid? == false 
@@ -21,7 +21,7 @@ The issue is that the name string isn't stripped when the query is executed - so
 
 You can avoid the issue by [stripping your query strings] (https://github.com/rmm5t/strip_attributes#using-it-directly)
 
-````
+````ruby
 name = StripAttributes.strip('   My    Name   ', :collapse_spaces => true) # name = 'My Name'
 contact1 = Contact.where(name: name).first_or_create # contact1.name == 'My Name'
 
