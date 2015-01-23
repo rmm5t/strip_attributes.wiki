@@ -1,6 +1,6 @@
 Strip attributes does its magic as the attributes in your model are saved.
 
-Using ActiveRecord if you create a query, and then do `first_or_create` you can get some unexpected results is you use unstripped strings.
+Using ActiveRecord if you create a query, and then do `first_or_create` you can get some unexpected results if you use unstripped strings.
 
 For example with the model:-
 
